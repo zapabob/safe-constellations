@@ -129,11 +129,11 @@ tmp = Path(tempfile.mkdtemp(prefix="sc_stream_"))
 ne_w = (256, 4)                                     # 4 blocks of 256
 raw_w = raw_iq3s(rng.normal(size=(4, 256)))
 w1 = GGUFWriter(tmp / "one.gguf")
-w1.write_header([("t.weight", ne_w, IQ3_S)], [])
+w1.write_header([], [("t.weight", ne_w, IQ3_S)])
 w1.write_tensor_data(np.frombuffer(raw_w, np.uint8))
 w1.close()
 w2 = GGUFWriter(tmp / "chunk.gguf")
-w2.write_header([("t.weight", ne_w, IQ3_S)], [])
+w2.write_header([], [("t.weight", ne_w, IQ3_S)])
 with w2.stream_tensor_data() as emit:
     for lo in range(0, len(raw_w), 110):            # ts-sized sub-chunks
         emit(raw_w[lo:lo + 110])
