@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# tool caches
+.pytest_cache/
+.deepeval/
+
+# local scratch
+tmp/
+tmp_*.py
+*.log
+
+# environments
+.venv/
+venv/
