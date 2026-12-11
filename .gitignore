@@ -11,8 +11,7 @@ dist/
 
 # local scratch
 tmp/
-tmp_*.py
-*.log
+tmp_*
 
 # environments
 .venv/
